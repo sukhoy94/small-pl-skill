@@ -23,7 +23,7 @@ devil dns add example.com www.example.com A 192.0.2.10
 devil dns add example.com example.com CAA issue letsencrypt.org
 ```
 
-Adresy IP serwera: `devil vhost list public` (także `private` i `all`).
+Adresy IP serwera: `devil vhost list public` (także `private` i `all`). Rekord A strony wskazuje adres `webX.small.pl` z tej listy, a nie adres `sX.small.pl` używany do SSH.
 
 ## SSL
 
