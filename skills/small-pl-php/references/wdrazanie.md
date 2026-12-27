@@ -70,6 +70,29 @@ cd aplikacja && composer84 install --no-dev --optimize-autoloader
 
 Jeśli PHP nie widzi plików aplikacji, dodaj jej katalog przez `php_openbasedir`. Nigdy nie wgrywaj całego projektu z `.env` do `public_html`.
 
+### Wydania przełączane dowiązaniem
+
+`public_html` może być dowiązaniem, np. do `current/public`. Domyślny `open_basedir` obejmuje jednak tylko `public_html`, więc PHP nie zobaczy `vendor/` ani wspólnego `.env`. Dodaj katalog domeny (polecenie dopisuje go do domyślnej listy):
+
+```bash
+devil www options DOMENA php_openbasedir /usr/home/LOGIN/domains/DOMENA
+```
+
+Wersję PHP ustaw w `~/domains/DOMENA/.htaccess`, poza wydaniami, żeby wdrożenie jej nie nadpisało.
+
+Klucz SSH do automatycznych wdrożeń ogranicz w `~/.ssh/authorized_keys` do jednego skryptu. Skrypt czyta żądanie z `SSH_ORIGINAL_COMMAND` i odrzuca wszystko poza dozwolonymi poleceniami:
+
+```
+restrict,command="/bin/sh /usr/home/LOGIN/bin/wdroz.sh" ssh-ed25519 AAAA… opis
+```
+
+Gdy `current` wskazuje aktywne wydanie, po przełączeniu PHP może jeszcze przez chwilę pokazywać stare. PHP 8.4 ma na small.pl `realpath_cache_ttl = 300`, w konsoli i na stronie WWW (odczyt z grudnia 2026). Automatyczny test po wdrożeniu powinien więc:
+
+- porównywać identyfikator wydania zwracany przez stronę, a nie tylko kod 200,
+- czekać na nowe wydanie dłużej niż 300 sekund, zanim uzna wdrożenie za nieudane.
+
+Równoległe wdrożenia blokuj przez `/usr/local/bin/flock -n PLIK`.
+
 ## Python
 
 Domyślnie 3.11; dostępne 2.7 i 3.8–3.15.
