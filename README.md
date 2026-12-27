@@ -11,13 +11,31 @@ Skill po polsku, który uczy [Claude Code](https://claude.com/claude-code) pracy
 
 ## Instalacja
 
+W Claude Code:
+
+```
+/plugin marketplace add sukhoy94/small-pl-skill
+/plugin install small-pl@small-pl-skill
+```
+
+Albo w terminalu:
+
+```bash
+claude plugin marketplace add sukhoy94/small-pl-skill
+claude plugin install small-pl@small-pl-skill
+```
+
+Uruchom Claude Code ponownie. Skill włącza się sam przy pytaniach o small.pl albo po wpisaniu `/small-pl:small-pl-php`.
+
+### Ręcznie, bez pluginu
+
 ```bash
 git clone https://github.com/sukhoy94/small-pl-skill.git
 mkdir -p ~/.claude/skills
-cp -R small-pl-skill/small-pl-php ~/.claude/skills/
+cp -R small-pl-skill/skills/small-pl-php ~/.claude/skills/
 ```
 
-Uruchom Claude Code ponownie. Skill włącza się sam przy pytaniach o small.pl albo po wpisaniu `/small-pl-php`.
+Wtedy polecenie to `/small-pl-php`. Wybierz jeden sposób, inaczej skill będzie widoczny dwa razy.
 
 ## Uwagi
 

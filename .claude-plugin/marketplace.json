@@ -1,0 +1,12 @@
+{
+  "name": "small-pl-skill",
+  "description": "Skill po polsku do hostingu small.pl",
+  "owner": { "name": "sukhoy94" },
+  "plugins": [
+    {
+      "name": "small-pl",
+      "source": "./",
+      "description": "Praca z hostingiem small.pl (Devil): wdrażanie, konfiguracja, bazy danych, DNS, SSL i poczta"
+    }
+  ]
+}

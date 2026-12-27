@@ -1,0 +1,9 @@
+{
+  "name": "small-pl",
+  "description": "Praca z hostingiem small.pl (Devil): wdrażanie, konfiguracja, bazy danych, DNS, SSL i poczta",
+  "version": "1.0.0",
+  "author": { "name": "sukhoy94" },
+  "homepage": "https://github.com/sukhoy94/small-pl-skill",
+  "repository": "https://github.com/sukhoy94/small-pl-skill",
+  "keywords": ["small.pl", "devil", "hosting", "deploy", "php"]
+}
