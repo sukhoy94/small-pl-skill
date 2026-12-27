@@ -195,6 +195,7 @@ passwd
 | Zmiany w Pythonie, Node.js lub Ruby niewidoczne | `devil www restart DOMENA` |
 | Aplikacja nie widzi zmiennych środowiskowych | Passenger czyta tylko `~/.bash_profile`, nie `.bashrc` |
 | `Permission denied` przy własnym programie | `devil binexec on` i ponowne logowanie |
+| `Permission denied` przy własnym skrypcie powłoki | Uruchom go przez `sh PLIK`; `binexec` nie jest wtedy potrzebny |
 | 502 na stronie `proxy` | Aplikacja nie działa, zły port albo `https://` przy aplikacji mówiącej po HTTP |
 | Nieoczekiwane 403 | Sprawdź `waf`, `blacklist` i `pow` |
 | Pierwsze żądanie jest wolne | Aplikacja zasypia po 24 h bez ruchu |
