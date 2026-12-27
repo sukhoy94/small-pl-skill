@@ -40,3 +40,7 @@ Wtedy polecenie to `/small-pl-php`. Wybierz jeden sposób, inaczej skill będzie
 ## Uwagi
 
 Projekt nieoficjalny, niezwiązany z small.pl. Powstał na podstawie dokumentacji https://pomoc.small.pl/ (stan na grudzień 2026). Przy rozbieżnościach decyduje dokumentacja. Przykłady zawierają wyłącznie dane zastępcze; nie wpisuj do skilla haseł ani danych swojego konta.
+
+## Licencja
+
+[MIT](LICENSE)
