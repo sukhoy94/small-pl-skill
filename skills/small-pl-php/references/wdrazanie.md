@@ -44,13 +44,15 @@ Przez HTTPS adres to `https://repoX.small.pl/git/priv/LOGIN/REPO/`.
 - `checkout -f` wdraża gałąź z `HEAD` repozytorium. Jeśli wypychasz `main`, a `HEAD` wskazuje `master`, wykonaj w katalogu repozytorium `git symbolic-ref HEAD refs/heads/main`.
 - `checkout -f` **nadpisuje** zmiany zrobione ręcznie na serwerze.
 - Dokumentacja podaje adres `ssh://LOGIN@repoX.small.pl:~/repo/…`, ale Git źle go rozumie (bierze `:~` za część hosta). Używaj formy powyżej albo `ssh://LOGIN@repoX.small.pl/~/repo/…`.
+- Kto może wypychać do repozytorium, ten wdraża kod na produkcję. Dawaj dostęp tylko zaufanym osobom.
+- Przy stronie PHP wszystko z repozytorium trafia do `public_html`, więc nie trzymaj w nim sekretów, zrzutów baz ani konfiguracji.
 - Repozytorium `pub` może czytać każdy. Wybieraj `priv`.
 - Dokumentacja podaje w jednym miejscu `~/repo`, w innym `~/repositories`. Sprawdź `ls ~`.
 
 ## Rsync
 
 ```bash
-rsync -avzn --exclude .git --exclude .env --exclude node_modules ./ LOGIN@sX.small.pl:~/domains/DOMENA/public_html/
+rsync -avzn --exclude .git --exclude '.env*' --exclude '*.sql' --exclude node_modules ./ LOGIN@sX.small.pl:~/domains/DOMENA/public_html/
 ```
 
 `-n` to próba bez zmian; usuń ją po sprawdzeniu listy. `--delete` kasuje na serwerze pliki, których nie ma lokalnie, także przesłane przez użytkowników. Gdy na serwerze nie ma `rsync`, użyj `scp` lub SFTP.
@@ -104,7 +106,10 @@ W `settings.py`:
 import os
 
 DEBUG = False
+SECRET_KEY = os.environ['SECRET_KEY']
 ALLOWED_HOSTS = ['DOMENA']
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 STATIC_URL = '/static/'
 MEDIA_URL = '/media/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'public', 'static')
@@ -114,6 +119,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'public', 'media')
 Potem:
 
 ```bash
+python manage.py check --deploy
 python manage.py migrate
 python manage.py collectstatic
 python passenger_wsgi.py      # brak błędów = konfiguracja poprawna

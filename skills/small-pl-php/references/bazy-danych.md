@@ -18,9 +18,10 @@ devil mysql list -v
 $pdo = new PDO('mysql:host=mysqlX.small.pl;dbname=BAZA;charset=utf8mb4', $uzytkownik, $haslo);
 ```
 
-Kopia i przywracanie:
+Kopia i przywracanie (`umask 077` sprawia, że zrzut odczyta tylko właściciel):
 
 ```bash
+umask 077
 mysqldump --host mysqlX.small.pl --user UZYTKOWNIK -p BAZA --no-tablespaces > kopia.sql
 mysql --host mysqlX.small.pl --user UZYTKOWNIK -p BAZA < kopia.sql
 ```
@@ -54,6 +55,7 @@ devil pgsql extensions BAZA ROZSZERZENIE
 devil pgsql list
 devil pgsql db del BAZA
 
+umask 077
 pg_dump -h pgsqlX.small.pl -U BAZA BAZA > kopia.sql
 psql -h pgsqlX.small.pl -U BAZA BAZA < kopia.sql
 ```
@@ -73,6 +75,7 @@ devil mongo passwd BAZA
 devil mongo list
 devil mongo db del BAZA
 
+umask 077
 cd ~ && mongodump -h mongoX.small.pl -d BAZA -u BAZA -p
 mongorestore -h mongoX.small.pl -d BAZA -u BAZA ~/dump/BAZA -p
 ```
@@ -98,7 +101,7 @@ Jeśli klient nie obsługuje socketu, zarezerwuj port TCP, ustaw `port PORT` i `
 ## Memcached
 
 ```bash
-memcached -s /usr/home/LOGIN/domains/DOMENA/memcached.sock -d -m 32
+memcached -s /usr/home/LOGIN/domains/DOMENA/memcached.sock -a 700 -d -m 32
 ```
 
-`-m` to limit pamięci w MB. Łącz się ścieżką do socketu. Redis i Memcached dodaj do crona przez `@reboot`, bo nie wstają same po restarcie serwera.
+`-a 700` ogranicza socket do właściciela, `-m` to limit pamięci w MB. Memcached nie ma tu hasła, więc nie wystawiaj go na porcie TCP. Łącz się ścieżką do socketu. Redis i Memcached dodaj do crona przez `@reboot`, bo nie wstają same po restarcie serwera.
