@@ -14,6 +14,8 @@ devil mysql privileges UZYTKOWNIK[@HOST] BAZA +ALL
 devil mysql list -v
 ```
 
+`db add BAZA LOGIN` tworzy też użytkownika z prawami do bazy. Obie nazwy dostają przedrostek konta (`mNNNN_`), a login jest skracany do 16 znaków. Przepisz go z wyniku polecenia, inaczej połączenie zwróci błąd 1045.
+
 ```php
 $pdo = new PDO('mysql:host=mysqlX.small.pl;dbname=BAZA;charset=utf8mb4', $uzytkownik, $haslo);
 ```
